@@ -306,6 +306,131 @@ header{height:79px}.word svg{width:60px}.pdf{margin-left:auto;margin-right:18px}
 @media(prefers-reduced-motion:reduce){#pet.humming .music{animation:none;transform:translate(4px,-12px)}#pet.humming .music:not(.a){display:none}}
 
 
+
+/* Клик. Мимика и маленькая сцена поверх самой страницы */
+.feel,#encore[hidden],#act[hidden]{display:none}
+:is(.glum,.wow,.nap,.furious) :is(.smile,.eyes,.whistle,.grin,.hearts,.deadpan,.squint,.spirals),.furious .waving,.onDuty .waving{display:none!important}
+.glum .sad,.wow .shocked,.nap .sleepy,.furious :is(.fierce,.fists),.onDuty .luggage{display:inline}
+.tear,.zz,.knuckle,.luggage{transform-box:fill-box;transform-origin:center}
+.tear{animation:drip .97s cubic-bezier(.36,.03,.77,.53) infinite}
+.tear.t2{animation-delay:-.43s}
+.zz{animation:snore 1.65s ease-in-out infinite}
+.glum .body{animation:sob .34s ease-in-out 5}
+.glum .waving,.nap .waving{animation:none;transform:rotate(57deg)}
+.nap .body{animation:doze 2.45s ease-in-out infinite}
+.wow .body{animation:gasp .48s ease-out both}
+.furious .body>path[fill="#ff582e"]{fill:#fc4425}
+.furious .body{animation:none}
+.furious .knuckle{transform-origin:32% 61%;transform:translate(var(--jabX,0px),var(--jabY,0px)) scale(var(--jab,1))}
+.onDuty .luggage{transform-origin:40% 3%;animation:caseSwing .46s ease-in-out infinite alternate}
+#pet[hidden]{display:none!important}
+#pet.busy,#pet.gone{visibility:hidden!important;pointer-events:none}
+#pet.busy #say,#pet.gone #say{visibility:hidden!important}
+#act{position:fixed;inset:0;pointer-events:none;z-index:42;overflow:hidden;isolation:isolate;contain:strict}
+#actor{position:absolute;top:0;left:0;will-change:transform;transform-origin:center center;filter:drop-shadow(0 3px 1px #14151014)}
+#actor .buddy{width:100%;height:100%;overflow:visible}
+#actor .body{transform-origin:50% 90%}
+#actor.furious .body{transform:translateY(var(--press,0px)) rotate(var(--twist,0deg))}
+#actor.onDuty .body{animation:bob .24s ease-in-out infinite}
+#actor.onDuty .leg{animation:walk .185s ease-in-out infinite alternate}
+#actor.onDuty .leg.r{animation-delay:-.185s}
+#actText{position:absolute;left:50%;top:0;transform:translate(-50%,var(--bubbleTop));width:max-content;max-width:min(91vw,440px);padding:11px 18px;font:650 clamp(15px,1.35vw,19px)/1.28 Onest,sans-serif;letter-spacing:-.02em;color:var(--ink);border:2px solid currentColor;border-radius:22px 22px 22px 4px;box-shadow:3px 3px #181915;background:#fffdf6;text-align:center;text-wrap:balance}
+#act .punch{position:absolute;width:clamp(115px,20vw,245px);aspect-ratio:1;transform-origin:50% 50%;opacity:0}
+#act .punch svg{width:100%;height:100%;overflow:visible}
+#act .punch.bang{animation:pow .46s cubic-bezier(.16,.67,.29,1) both}
+#encore{position:fixed;z-index:16;right:max(15px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 17px 8px 11px;background:var(--ink);color:#fffdf6;border:1.6px solid #fffdf6;box-shadow:0 3px 12px #14151024;border-radius:99px;font:650 15px/1.1 Onest,sans-serif;transition:transform .23s}
+#encore svg{width:30px;height:30px;flex-shrink:0}
+#encore:hover{transform:translateY(-3px)}
+#encore:focus-visible,#ask button:focus-visible{outline:3px solid #0782bd;outline-offset:3px}
+#encore.inWay{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
+#ask .playbar{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px;align-items:stretch;border-top:1px solid #18191525;margin-top:12px;padding-top:12px}
+#ask .playbar button{display:inline-flex;justify-content:center;align-items:center;gap:5px;font:620 13px/1.08 Onest,sans-serif;padding:6px;border-radius:50px;min-height:41px;text-decoration:none}
+#ask #rage{background:#ffcfb9;color:#66220d}
+#ask #rage:hover{background:#ffac8c}
+#ask #rest{background:#e8e7dd;color:var(--ink)}
+#ask #sing{background:#181915;color:#fff}
+#ask #sing:hover{background:#373830}
+#rage svg{width:20px;flex-shrink:0}
+#ask input{font-size:16px}
+#ask #chat button{min-width:44px;min-height:44px}
+#ask .privacy{font-size:12px;line-height:1.34}
+#pet{will-change:left,top}
+#pet:focus-visible{outline-offset:2px}
+@keyframes drip{0%{opacity:0;transform:translateY(-3px) scale(.25)}25%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translateY(25px) scale(.94)}}
+@keyframes doze{0%,100%{transform:rotate(4deg) scaleY(.93)}50%{transform:rotate(2deg) scaleY(.99)}}
+@keyframes snore{0%{opacity:0;transform:translate(-5px,8px) scale(.62)}50%{opacity:1}100%{opacity:0;transform:translate(5px,-6px) scale(1.05)}}
+@keyframes gasp{0%{transform:scale(1.02,.92)}52%{transform:translateY(-9px) scale(.94,1.08)}100%{transform:scale(1)}}
+@keyframes sob{0%,100%{transform:translateY(2px) rotate(3deg)}50%{transform:translateY(-1px) rotate(1deg)}}
+@keyframes caseSwing{0%{transform:rotate(12deg)}100%{transform:rotate(-14deg)}}
+@keyframes pow{0%{opacity:0;transform:scale(.25) rotate(-7deg)}12%{opacity:1}60%{opacity:.9}100%{opacity:0;transform:scale(1.14) rotate(4deg)}}
+@media(max-width:730px){
+ #ask{width:min(440px,calc(100vw - 20px));max-width:none;padding:0 15px 13px;border-radius:23px;margin:0;box-shadow:2px 3px #181915,0 12px 48px #18191524;scroll-padding-block:63px 80px}
+ #ask .askbar{position:sticky;top:0;margin:0 -1px;min-height:65px;padding-left:68px;background:var(--paper);z-index:3;border-bottom:1px solid #18191521}
+ #ask .askbar h3{margin:0 auto 0 0;font-size:19px;letter-spacing:-.04em}
+ #ask .askbar h3 span{display:none}
+ #ask .askbar button{min-width:42px;width:42px;min-height:42px}
+ #ask #reply{font-size:16px;line-height:1.34;margin:12px 0 9px;letter-spacing:-.018em}
+ #ask #show{min-height:36px;font-size:15px;line-height:1.3}
+ #ask #choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:5px 0 13px}
+ #ask #choices button{font-size:13px;font-weight:550;min-height:41px;letter-spacing:-.024em;padding:6px 4px;line-height:1.16;text-wrap:balance}
+ #ask #choices button:last-child{grid-column:span 2}
+ #ask #chat input{height:45px;padding-inline:12px}
+ #ask #chat button{width:46px;height:46px}
+ #ask #reaction{margin:11px 0 7px;font-size:15px;line-height:1.28}
+ #ask.hooray #reaction{font-size:19px}
+ #ask #writeNow{min-height:45px}
+ #ask .playbar{gap:6px;padding-top:10px;margin-top:9px}
+ #ask .playbar button{font-size:13px;min-height:43px;padding:5px 3px}
+ #pet.chatHead{width:60px!important;height:58px!important;opacity:1!important;transition:none;touch-action:manipulation;cursor:pointer;z-index:19}
+ #pet.chatHead #say{display:none}
+ #pet.chatHead .buddy{overflow:visible}
+ #pet.chatHead .body:not(.laugh){animation-duration:2.7s}
+ #pet.chatHead:is(.laugh,.crush) .body{animation-duration:.21s}
+ #pet.scrolling:not(.chatHead){pointer-events:none}
+ #encore{min-height:46px;font-size:14px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+ nav.open{z-index:21}
+}
+@media(max-width:362px),(max-height:680px) and (max-width:730px){
+ #ask{padding:0 11px 10px}
+ #ask .askbar{min-height:58px;padding-left:58px}
+ #ask #choices button{font-size:12px;min-height:38px}
+ #ask #choices{gap:5px;margin-bottom:8px}
+ #ask #reply{font-size:15px;line-height:1.28;margin:8px 0 6px}
+ #ask #reaction{font-size:14px;padding:7px 10px;margin:8px 0}
+ #ask #chat input{font-size:16px;width:0;flex:1}
+ #ask .playbar button{font-size:12px;gap:3px}
+ #ask #show{font-size:14px;min-height:32px}
+ #ask .playbar{padding-top:7px}
+ #pet.chatHead{width:52px!important;height:50px!important}
+ #rage svg{width:17px}
+}
+@media(max-width:730px) and (max-height:480px){
+ #ask #choices{grid-template-columns:1fr 1fr 1fr}
+ #ask #choices button:last-child{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+ #pet *,#act *,#encore{animation:none!important;transition:none!important}
+}
+
+
+
+/* Один рисунок, две сцены. У актёра на авансцене нет состояния панели чата. */
+#actor :is(.deadpan,.grin,.squint,.hearts,.spirals,.orbit,.whistle){display:none!important}
+#actor.onDuty:not(.walk) :is(.leg,.luggage,.body){animation:none}
+#actor.onDuty.walk :is(.leg,.luggage,.body),#pet.stride :is(.leg,.body,.waving){animation:none}
+:is(#actor.onDuty.walk,#pet.stride) .leg.l{transform:rotate(var(--foot,0deg))}
+:is(#actor.onDuty.walk,#pet.stride) .leg.r{transform:rotate(calc(-1 * var(--foot,0deg)))}
+#pet.stride .body{transform:translateY(var(--bounce,0px)) rotate(var(--lean,0deg))}
+#pet.stride .waving{transform-origin:10% 85%;transform:rotate(calc(12deg - var(--foot,0deg)*.48))}
+#actor.onDuty.walk .luggage{transform:rotate(calc(-.52 * var(--foot,0deg)))}
+#act:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,#fffdf7 0%,#f6f5eeeb 40%,#f6f5ee66 93%);opacity:var(--fog,0)}
+#ask[open]{background:#f6f5ee;opacity:1}
+@media(max-width:730px){body:has(#pet.chatHead) .pet-pop{display:none}}
+#pet.stride{transition:none}
+#pet.stride.bolt .body{transform:translateY(var(--bounce,0px)) rotate(7deg)}
+@media(prefers-reduced-motion:reduce){#act:before{opacity:0}}
+
+
 </style></head>
 <body id="top">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -406,13 +531,60 @@ header{height:79px}.word svg{width:60px}.pdf{margin-left:auto;margin-right:18px}
 <g class="grin"><path d="M39 61q14 6 28-1-2 20-15 19-9 0-13-18Z" fill="#181915"/><path fill="#ffb5ab" stroke-width="1" d="M45 73Q53 68 61 74q-8 9-16-1Z"/><path d="m45 65 15-.4" stroke="#fff9ee" stroke-width="3"/></g>
 <g class="hearts" fill="#fff5eb" stroke-width="2.7"><path d="M41 58C17 44 36 31 41 41c10-11 20 4 0 17ZM63 57C40 43 57 31 63 40c8-10 23 3 0 17Z"/></g>
 <g class="spirals" stroke-width="2.1"><ellipse fill="white" cx="42" cy="48" rx="11" ry="13"/><ellipse fill="white" cx="64" cy="48" rx="11" ry="13"/><path d="M42 48c4 1 4-5 0-5-7 0-7 11 0 11 10 0 10-15 0-15-6 0-10 6-9 12"/><path d="M64 48c4 1 4-5 0-5-7 0-7 11 0 11 10 0 10-15 0-15-6 0-10 6-9 12"/></g>
-<ellipse class="whistle" cx="52" cy="67" rx="4.3" ry="5" stroke-width="1.4" fill="#181915"/><path class="smile" d="M44 67q11 10 20-1" stroke-width="3.4"/><path d="M33 64h3m34-1h3" stroke="#ffe0a6" stroke-width="3.8"/></g></svg>
+<ellipse class="whistle" cx="52" cy="67" rx="4.3" ry="5" stroke-width="1.4" fill="#181915"/><path class="smile" d="M44 67q11 10 20-1" stroke-width="3.4"/><path d="M33 64h3m34-1h3" stroke="#ffe0a6" stroke-width="3.8"/><g class="feel sad">
+ <path d="M29 40q10 1 16-8m12 0q7 8 16 6" stroke-width="4"/>
+ <path d="M32 50q8 6 16-1m8-1q8 6 16-1" stroke-width="4"/>
+ <path d="M42 70q11-12 21-1" stroke-width="3.6"/>
+ <path d="M31 56h6m29-1h6" stroke="#ffb38f" stroke-width="4"/>
+ <path class="tear" d="M34 50c-3 5-9 10-6 14 2 4 9 2 9-3q0-5-3-11Z" fill="#93dcff" stroke-width="1.7"/>
+ <path class="tear t2" d="M69 49c2 4 9 9 7 14s-9 4-9-2q0-6 2-12Z" fill="#93dcff" stroke-width="1.7"/>
+</g>
+<g class="feel shocked">
+ <ellipse cx="42" cy="46" rx="10" ry="15" fill="white"/><ellipse cx="62" cy="44" rx="10" ry="15" fill="white"/>
+ <path d="M43 45v3m17-5v3" stroke-width="6"/><ellipse cx="53" cy="69" rx="5" ry="6" fill="#181915"/>
+ <path d="M31 26l10-4m17-2 10 2" stroke-width="3"/>
+ <path d="M77 21 86 8m-3 21 16-6M70 15l1-9" stroke-width="3.8"/>
+</g>
+<g class="feel sleepy">
+ <path d="M30 46q10 10 20-1m3 0q10 9 20-2" stroke-width="3.8"/>
+ <ellipse cx="52" cy="65" rx="4" ry="3" fill="#181915"/>
+ <path class="zz" d="M76 22h7l-6 7h8m1-19h10L87 20h10m3-22h13l-12 14h14" stroke-width="3"/>
+</g>
+<g class="feel fierce">
+ <path d="M30 39 51 46 72 36c3 15-1 24-10 23q-7 0-10-7-5 12-15 7-7-4-7-20z" fill="#fffdf3"/>
+ <path d="M43 44v7m18-9v7" stroke-width="6"/>
+ <path d="m27 35 25 10 23-13" stroke-width="5.6"/>
+ <path d="M38 72q10-14 29-8l-1 9q-13-4-28 2Z" fill="#fffdf3" stroke-width="2.8"/>
+ <path d="M49 66v6m8-8v7" stroke-width="1.6"/>
+ <path d="M20 13q-6-2-5-10M9 15Q7 7 0 7m9 12q-7-2-9 5m15-5q0 7 7 8" stroke="#c83612" stroke-width="3.5"/>
+</g>
+<g class="feel fists">
+ <path d="M81 63 Q103 78 100 59" stroke-width="6"/>
+ <g class="knuckle">
+  <path d="M84 67q-5-3-1-8l19-4q6-1 6 5l-2 6q-8 5-22 1Z" fill="#ffb297"/>
+  <path d="M78 52q-4-9 2-16c0-7 7-11 13-7q5-6 12 0c7-1 11 4 10 10q8 4 3 13-3 7-12 10l-18 1q-7-2-10-11Z" fill="#fffdf3"/>
+  <path d="m93 29-1 10m13-10-2 10m12 0-6 4m-31 6q4-8 15-8h8q6 7-5 11l-5 1" stroke-width="2.8"/>
+ </g>
+</g>
+<g class="feel luggage">
+ <path d="M90 76l-1-5q-1-4 4-5l7-1q4-1 5 4l1 5" stroke-width="4"/>
+ <g transform="rotate(-8 97 86)">
+  <rect x="77" y="74" rx="5" width="42" height="27" fill="#232520"/>
+  <path d="M79 79q20 13 38 0" stroke="#fffdf3" stroke-width="2"/>
+  <rect x="94" y="83" width="8" height="7" rx="1.4" fill="#ff713c" stroke-width="2"/>
+ </g>
+ <path d="M91 52q14-3 10 12" stroke-width="5"/>
+ <path d="M93 63q0-8 7-5 9-1 7 8-7 7-14-3Z" fill="#fffdf3"/>
+</g>
+</g></svg>
 </button>
+<div id="act" hidden aria-hidden="true"><div id="actor"></div><div class="punch"><svg viewBox="-50 -50 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle r="30" stroke="#181915" stroke-width="5"/><circle r="30" stroke="#fffbea" stroke-width="2.8"/><path d="M0-45v9m27 6 8-7m1 28 11-2m-11 24 10 4M23 32l5 8M2 36l1 11m-21-15-6 9m-10-25-10 5m8-27-10-3m19-15-8-7m21-2-4-10" stroke="#181915" stroke-width="5.6"/><path d="M0-45v9m27 6 8-7m1 28 11-2m-11 24 10 4M23 32l5 8M2 36l1 11m-21-15-6 9m-10-25-10 5m8-27-10-3m19-15-8-7m21-2-4-10" stroke="#ffdb58" stroke-width="3.1"/></svg></div><div id="actText"></div></div>
+<button id="encore" type="button" hidden aria-label="Позвать Клика"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M9 3Q10 1 13 3L28 21Q30 24 27 24L16 25L14 29L11 25H4Q1 25 2 22Z" fill="#ff602e"/><g stroke="#191913" stroke-width="1.5" fill="#fffcf3"><ellipse cx="11" cy="14" rx="3" ry="4"/><ellipse cx="17" cy="14" rx="3" ry="4"/><path d="M10 20q4 4 8-1" fill="none"/><circle cx="11" cy="14" r=".7"/><circle cx="17" cy="14" r=".7"/></g></svg>Позвать Клика</button>
 <dialog id="ask" aria-labelledby="askTitle"><div class="askbar"><h3 id="askTitle"><span></span> Клик</h3><button id="sound" aria-label="Выключить смех" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M15.5 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><button class="close" aria-label="Закрыть вопросы"><svg class="icon"><use href="#cross"/></svg></button></div>
-<p id="reaction" role="status" hidden></p><a id="writeNow" hidden href="mailto:gramazeka134@gmail.com?subject=Знакомство%20с%20Антоном">Написать Антону <svg class="icon"><use href="#ne"/></svg></a><p id="reply" aria-live="polite">Попробуй покрутить меня или спроси, почему Антона попросили остановить рекламу.</p><a id="show" href="#cases">Показать кейс ↓</a>
+<p id="reaction" role="status" hidden></p><a id="writeNow" hidden href="mailto:gramazeka134@gmail.com?subject=Знакомство%20с%20Антоном">Написать Антону <svg class="icon"><use href="#ne"/></svg></a><p id="reply" aria-live="polite">Спроси про кейсы Антона. Или напиши мне «поплачь», если любишь драму.</p><a id="show" href="#cases">Показать кейс ↓</a>
 <div id="choices"><button>Почему остановили?</button><button>Кто у вас главный?</button><button>Чем поможет Антон?</button><button>Сколько стоит?</button><button>Сертификаты</button><button>Разбери заявки</button><button>Как связаться?</button></div>
-<form id="chat"><input type="text" name="question" aria-label="Вопрос Клику" autocomplete="off" maxlength="160" placeholder="Например, что за ИИ-команда?"><button aria-label="Спросить"><svg class="icon"><use href="#arr"/></svg></button></form>
-<p class="privacy">Отвечаю по материалам визитки. Вопросы остаются на устройстве.</p><div class="playbar"><button id="rest">Убрать Клика в угол</button><button type="button" aria-label="Спой свою мелодию со звуком" id="sing">♫ Спой!</button></div></dialog>
+<form id="chat"><input type="text" name="question" aria-label="Вопрос Клику" autocomplete="off" maxlength="160" placeholder="Задай вопрос Клику"><button aria-label="Спросить"><svg class="icon"><use href="#arr"/></svg></button></form>
+<p class="privacy">Отвечаю по визитке. Вопросы остаются на устройстве.</p><div class="playbar"><button type="button" id="rest">В угол</button><button type="button" id="rage" aria-label="Разозлить Клика"><svg viewBox="0 0 24 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m2 3 10 5 10-5M8 7v3m8-3v3M7 17q5-6 10 0"/></svg>Разозлить</button><button type="button" aria-label="Спой свою мелодию со звуком" id="sing">♫ Спой!</button></div></dialog>
 <script>'use strict';
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:730px)');
@@ -474,8 +646,8 @@ $('#show').onclick=()=>{manual=false;pet.blur();if(answerCase===2)$('.bio detail
 all('#choices button').forEach(el=>el.onclick=()=>answer(el.textContent));$('#chat').onsubmit=e=>{e.preventDefault();let input=$('#chat input');if(input.value.trim()){answer(input.value.trim());input.value='';input.blur()}};
 let lastDropY=0,x=0,y=0,grab=null,manual=false,rest=false,ignore=false,until=0,talkTimer,walkId,waitId,going=false;
 const limit=(v,min,max)=>Math.min(Math.max(min,v),Math.max(min,max));
-function position(nx,ny){let w=pet.offsetWidth,h=pet.offsetHeight;
- x=limit(nx,6,innerWidth-w-7);y=limit(ny,8,innerHeight-h-8);pet.style.left=Math.round(x)+'px';pet.style.top=Math.round(y)+'px';pet.style.right=pet.style.bottom='auto';
+function position(nx,ny){if(unavailable()||pet.classList.contains("chatHead"))return;let w=pet.offsetWidth,h=pet.offsetHeight;
+ x=limit(nx,6,innerWidth-w-7);y=limit(ny,8,innerHeight-h-8);pet.style.left=x.toFixed(2)+'px';pet.style.top=y.toFixed(2)+'px';pet.style.right=pet.style.bottom='auto';
  const sw=say.offsetWidth;
  const off=limit(x+w*.8-sw,10,innerWidth-sw-10)-x;
  say.style.setProperty('--offset',off+'px');
@@ -500,18 +672,18 @@ function anchor(){let b=visual.getBoundingClientRect(),w=pet.offsetWidth,h=pet.o
  }else pet.classList.remove('peek');
  return [tx,ty]}
  return [b.right-w*.65,b.bottom-h*.78]}
-function speak(txt,duration=3600){say.textContent=txt;position(x,y);pet.classList.add('talk');clearTimeout(talkTimer);talkTimer=setTimeout(()=>pet.classList.remove('talk'),duration)}
+function speak(txt,duration=3600){if(unavailable()||rest||ask.open)return;say.textContent=txt;position(x,y);pet.classList.add('talk');clearTimeout(talkTimer);talkTimer=setTimeout(()=>pet.classList.remove('talk'),duration)}
 function stopWalk(){restFeet();cancelAnimationFrame(walkId);clearTimeout(waitId);pet.classList.remove('walk');going=false}
 function walk(){stroll(false)}
-function walkFallback(){if(reduce.matches||grab||manual||rest||document.hidden||ask.open||box.open||scrollY>180||pet.matches(':hover,:focus-visible'))return;
- going=true;let [sx,sy]=anchor(),len=mobile.matches?58:104,start=performance.now();pet.classList.add('walk');
+function walkFallback(){if(unavailable()||reduce.matches||grab||manual||rest||document.hidden||ask.open||box.open||scrollY>180||pet.matches(':hover,:focus-visible'))return;
+ going=true;let sx=x,sy=y,len=mobile.matches?58:104,start=performance.now();pet.classList.add('walk');
  function step(t){let p=Math.min(1,(t-start)/1960);position(sx-len*Math.sin(p*Math.PI),sy+5*Math.sin(2*p*Math.PI));if(p<1)walkId=requestAnimationFrame(step);else{going=false;pet.classList.remove('walk');if(!manual&&!rest)waitId=setTimeout(walk,18500)}}walkId=requestAnimationFrame(step)}
 function maybeWalk(){if(!reduce.matches&&!manual&&!rest)waitId=setTimeout(walk,6100)}
-function dock(){if(manual||grab||scrollY<=250)pet.classList.remove('peek');let mini=scrollY>250||rest;pet.classList.toggle('mini',mini);if(!manual&&!grab&&!going)position(...anchor());else position(x,y)}
+function dock(){if(unavailable())return;if(ask.open&&mobile.matches){chatMobile();return}dropHeader();if(manual||grab||scrollY<=250)pet.classList.remove('peek');let mini=scrollY>250||rest;pet.classList.toggle('mini',mini);if(!manual&&!grab&&!going)position(...anchor());else position(x,y)}
 function scrollCheck(){if(ask.open)fitAsk();if(manual&&!grab&&Math.abs(scrollY-lastDropY)>85){manual=false;pet.blur()}$('#progress').style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';if(going)stopWalk();if(scrollY>180)pet.classList.remove('talk');dock()}
 let frame=0,settled=true,dockDelay;window.addEventListener('scroll',()=>{settled=false;clearTimeout(dockDelay);dockDelay=setTimeout(()=>{settled=true;dock()},170);if(!frame)frame=requestAnimationFrame(()=>{frame=0;scrollCheck()})},{passive:true});window.addEventListener('resize',()=>{stopWalk();dock()});pet.addEventListener('transitionend',e=>{if(e.target===pet&&e.propertyName==='width')dock()});document.fonts.ready.then(()=>{scrollCheck();if(scrollY<100)speak('Кликни! Я щекотки боюсь.',5300);maybeWalk()});
 document.addEventListener('pointermove',e=>{if(!reduce.matches&&!grab&&e.pointerType==='mouse')$('.pupils').style.transform='translate('+limit((e.clientX-x-pet.offsetWidth/2)/95,-3,3)+'px,'+limit((e.clientY-y-pet.offsetHeight/2)/110,-3,3)+'px)'},{passive:true});
-pet.onpointerdown=e=>{if(e.button!==0||grab)return;if(e.pointerType==="mouse")e.preventDefault();stopWalk();pet.classList.remove('peek');ignore=false;pet.setPointerCapture(e.pointerId);grab={lastX:e.clientX,lastY:e.clientY,angle:null,turn:0,at:performance.now(),len:0,spun:false,id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-x,dy:e.clientY-y,moved:false}};
+pet.onpointerdown=e=>{if(e.button!==0||grab||unavailable()||pet.classList.contains("chatHead"))return;if(e.pointerType==="mouse")e.preventDefault();stopWalk();pet.classList.remove('peek');ignore=false;pet.setPointerCapture(e.pointerId);grab={lastX:e.clientX,lastY:e.clientY,angle:null,turn:0,at:performance.now(),len:0,spun:false,id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-x,dy:e.clientY-y,moved:false}};
 pet.onpointermove=e=>{if(!grab||e.pointerId!==grab.id)return;
  if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)>6)grab.moved=true;
  if(grab.moved){if(ask.open)ask.close();trace(grab,e);manual=true;pet.classList.add('drag');position(e.clientX-grab.dx,e.clientY-grab.dy)}};
@@ -544,7 +716,7 @@ function chuckle(){
  });
  }catch{}
 }
-function mood(name,ms){clearTimeout(moodTimer);pet.classList.remove('laugh','crush','snark','dizzy','land');void pet.offsetWidth;if(name)pet.classList.add(name);moodTimer=setTimeout(()=>pet.classList.remove(name),ms)}
+function mood(name,ms){if(unavailable())return;clearTimeout(moodTimer);pet.classList.remove('laugh','crush','snark','dizzy','land','glum','nap','wow');void pet.offsetWidth;if(name)pet.classList.add(name);moodTimer=setTimeout(()=>pet.classList.remove(name),ms)}
 function spark(heart){
  if(reduce.matches)return;
  let r=pet.getBoundingClientRect();
@@ -556,6 +728,7 @@ function spark(heart){
 }
 function fitAsk(){
  if(!ask.open)return;
+ if(mobile.matches){chatMobile();return}dropHeader();
  let r=pet.getBoundingClientRect(),width=ask.offsetWidth,hi=window.visualViewport?.height||innerHeight;
  let leftSpace=r.left-21,rightSpace=innerWidth-r.right-21,xx,yy,room=hi-26;
  if(leftSpace>width||rightSpace>width){xx=leftSpace>width?r.left-width-16:r.right+16;yy=Math.min(r.bottom,hi-12);ask.style.maxHeight=room+'px';yy-=ask.offsetHeight}
@@ -567,7 +740,7 @@ function fitAsk(){
  ask.style.left=limit(xx,9,innerWidth-width-9)+'px';ask.style.top=limit(yy,10,hi-ask.offsetHeight-10)+'px';
 }
 function resetOffer(){ask.classList.remove('hooray');write.hidden=true;reaction.hidden=true}
-function tapPet(e){
+function tapPet(e){if(unavailable())return;
  if(ignore&&e.detail!==0)return;
  stopWalk();clearTimeout(idleTimer);clearTimeout(talkTimer);pet.classList.remove('talk','peek');
  clicks++;try{localStorage.setItem(countKey,String(Math.min(6,clicks)))}catch{}
@@ -577,20 +750,20 @@ function tapPet(e){
  reaction.hidden=false;reaction.textContent=clicks<=5?lines[clicks-1]:extra[(clicks-6)%extra.length];reaction.classList.toggle('invite',fifth);
  ask.classList.toggle('hooray',fifth);write.hidden=!fifth;
  if(!ask.open){ask.show();pet.setAttribute('aria-expanded','true')}
- $('#rest').textContent=rest?'Вернуть Клика на страницу':'Убрать Клика в угол';
+ $('#rest').textContent=rest?'Вернуть':'В угол';
  ask.scrollTop=0;fitAsk();mood(fifth?'crush':'laugh',fifth?3300:1030);spark(fifth);chuckle()
 }
 pet.onclick=tapPet;
-ask.addEventListener('close',()=>{pet.setAttribute('aria-expanded','false');resetOffer();pet.classList.remove('talk');if(!manual)dock()});
+ask.addEventListener('close',()=>{pet.setAttribute('aria-expanded','false');resetOffer();pet.classList.remove('talk');if(!manual&&!unavailable())dock()});
 document.addEventListener('pointerdown',e=>{if(ask.open&&!ask.contains(e.target)&&!pet.contains(e.target))ask.close()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ask.open){ask.close();pet.focus({preventScroll:true})}});
 new ResizeObserver(()=>{if(ask.open)fitAsk()}).observe(ask);
 window.addEventListener('resize',fitAsk);window.visualViewport?.addEventListener('resize',fitAsk);
 const taunts=['Ого, столько внимания. И всё мимо меня.','Клики дорогие? Этот за мой счёт.','Я тут машу уже целый рекламный бюджет.','Даже у кнопки «Скачать» личная жизнь богаче.','Ладно. Пойду сам на себя нажму.'];
 function tease(){
- if(clicks||quietHints||idleIndex>=taunts.length||rest)return;
- if(document.hidden||grab||ask.open||box.open||!settled||manual||document.activeElement?.tagName==='INPUT'||pet.classList.contains('dizzy')){idleTimer=setTimeout(tease,4800);return}
- mood('snark',3400);speak(taunts[idleIndex++],4800);
+ if(unavailable()||clicks||quietHints||idleIndex>=taunts.length||rest)return;
+ if(document.hidden||grab||ask.open||box.open||!settled||manual||pet.matches('.bolt,.glum,.nap,.wow,.crush,.laugh')||document.activeElement?.tagName==='INPUT'||pet.classList.contains('dizzy')){idleTimer=setTimeout(tease,4800);return}
+ mood(['snark','glum','wow','nap','laugh'][idleIndex],3400);speak(taunts[idleIndex++],4200);
  if(idleIndex<taunts.length)idleTimer=setTimeout(tease,[0,13200,18600,25500,35000][idleIndex])
 }
 if(!clicks)idleTimer=setTimeout(tease,9200);
@@ -610,7 +783,7 @@ function trace(g,e){
  if(Math.abs(g.turn)>4.55&&g.len>117){g.spun=true;g.turn=0;g.len=0;pet.classList.add('dizzy')}
 }
 document.addEventListener('pointermove',e=>{
- if(grab||ask.open||box.open||e.pointerType!=='mouse'||e.buttons||reduce.matches||rest)return;
+ if(unavailable()||pet.classList.contains('bolt')||grab||ask.open||box.open||e.pointerType!=='mouse'||e.buttons||reduce.matches||rest)return;
  const dx=e.clientX-x-pet.offsetWidth/2,dy=e.clientY-y-pet.offsetHeight/2,d=Math.hypot(dx,dy),t=performance.now();
  if(d<26||d>180){around=null;return}
  const a=Math.atan2(dy,dx);
@@ -618,111 +791,155 @@ document.addEventListener('pointermove',e=>{
  around.sum+=Math.atan2(Math.sin(a-around.a),Math.cos(a-around.a));around.a=a;around.t=t;
  if(Math.abs(around.sum)>5.6){around=null;stopWalk();dizzy()}
 },{passive:true});
-pet.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!grab&&!ask.open&&!rest&&!reduce.matches){hoverStart=performance.now();if(going&&!pet.classList.contains('stroll'))stopWalk()}});
+pet.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!grab&&!ask.open&&!rest&&!reduce.matches){hoverStart=performance.now()}});
 pet.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&hoverStart&&!grab&&!ask.open&&!rest&&!manual&&!clicks&&performance.now()-hoverStart>1200&&!pet.classList.contains('dizzy')){speak('Навёл и ушёл. Очень по-взрослому.',3100)}hoverStart=0});
 
 
 document.addEventListener('dragstart',e=>{if(grab)e.preventDefault()},true);
 
-// Клик судит о намерении по направлению и скорости именно мыши.
+// Фаза шага общая для обеих ног, руки и корпуса.
+function steps(node,phase,swing,bounce){
+ node.style.setProperty('--foot',(Math.sin(phase)*swing).toFixed(2)+'deg');
+ if(bounce)node.style.setProperty('--bounce',(-Math.abs(Math.sin(phase))*bounce).toFixed(2)+'px')
+}
 (()=>{
  const fine=matchMedia('(any-pointer: fine)');
- let last=null,nap=0,mode='',target=null,canFlee=0,stayUntil=0,nearCount=0,escaped=0,retarget=0;
- const permitted=()=>fine.matches&&!reduce.matches&&!mobile.matches&&innerHeight>=450&&!rest&&!document.hidden&&settled&&!ask.open&&!box.open&&!grab&&!document.querySelector('dialog[open]')&&!pet.matches(':focus-visible,.dizzy,.laugh,.crush')&&!document.activeElement?.matches('input,textarea,select,[contenteditable=true]');
- const ready=()=>permitted()&&!manual;
- const rand=(a,b)=>a+(b-a)*Math.random();
- function clear(){last=null;clearTimeout(nap);if(mode)stopWalk();mode='';target=null}
- function freeze(){stopWalk();mode='';target=null}
- function centre(){return {x:x+pet.offsetWidth/2,y:y+pet.offsetHeight/2}}
- function range(){return limit(Math.hypot(innerWidth,innerHeight)*.28,Math.min(innerWidth*.36,378),945)}
- function findSpot(m,c,r,kind){
-  const hw=pet.offsetWidth/2,hh=pet.offsetHeight/2;
-  const obstacles=[...document.querySelectorAll('header a,main a,footer a,main button,main input,main summary,main h1,main h2,main h3,footer h2,.switch,.verify')].map(e=>e.getBoundingClientRect()).filter(b=>b.height&&b.bottom>0&&b.top<innerHeight);
-  const a=Math.atan2(c.y-m.y,c.x-m.x);let top=null,score=Infinity;
+ const canMove=()=>!unavailable()&&fine.matches&&!reduce.matches&&!mobile.matches&&innerHeight>=450&&!rest&&!document.hidden&&settled&&!ask.open&&!box.open&&!grab&&!document.querySelector('dialog[open]')&&!pet.matches(':focus-visible,.dizzy')&&!document.activeElement?.matches('input,textarea,select,[contenteditable=true]');
+ const ready=()=>canMove()&&!manual;
+ const centre=()=>({x:x+pet.offsetWidth/2,y:y+pet.offsetHeight/2});
+ const range=()=>limit(Math.hypot(innerWidth,innerHeight)*.28,Math.min(innerWidth*.36,378),945);
+ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+ let samples=[],last=null,nap=0,mode='',target=null,brake=0,turnAt=0,flights=[],outTimer=0,peeks=0;
+ function stop(){
+  if(pet.classList.contains('stride')&&!pet.classList.contains('stroll'))stopWalk();
+  mode='';target=null
+ }
+ function clear(){
+  samples=[];last=null;flights=[];clearTimeout(nap);clearTimeout(outTimer);stop()
+ }
+ function destination(m,c,r,kind){
+  const hw=pet.offsetWidth*.5,hh=pet.offsetHeight*.5,escape=kind==='flee';
+  const barriers=all('header a,header button,main a,footer a,main button,main input,summary,main h1,main h2,main h3,footer h2,.switch,.verify').map(e=>e.getBoundingClientRect()).filter(b=>b.height&&b.bottom>0&&b.top<innerHeight);
+  const a=Math.atan2(c.y-m.y,c.x-m.x);
+  let best=null,low=Infinity;
   for(let i=0;i<32;i++){
-   let ang=a+Math.ceil(i/2)*(i%2?1:-1)*Math.PI/16,
-   px=limit(m.x+Math.cos(ang)*r,hw+12,innerWidth-hw-13),py=limit(m.y+Math.sin(ang)*r,hh+15,innerHeight-hh-14);
-   const fromMouse=Math.hypot(px-m.x,py-m.y),move=Math.hypot(px-c.x,py-c.y);
-   if(fromMouse<hw+36||(kind==='flee'&&move<135))continue;
-   let penalty=Math.abs(fromMouse-r)*2+move*.38+i*2;
-   for(const b of obstacles)if(px+hw>b.left-4&&px-hw<b.right+4&&py+hh>b.top-4&&py-hh<b.bottom+4)penalty+=3600;
-   if(penalty<score){top={x:px,y:py};score=penalty}
+   const angle=a+Math.ceil(i*.5)*(i%2?1:-1)*Math.PI/16;
+   for(const amount of (escape?[1,.8,1.14]:[1,.9])){
+    const base=escape?c:m;
+    const dest={x:limit(base.x+Math.cos(angle)*r*amount,hw+12,innerWidth-hw-13),y:limit(base.y+Math.sin(angle)*r*amount,hh+16,innerHeight-hh-16)};
+    const moved=distance(c,dest),gap=distance(m,dest);
+    if(gap<hw+32||escape&&(moved<157||gap<Math.min(distance(m,c)+62,202)))continue;
+    let score=escape?Math.abs(moved-r)*1.5-gap*.46+i*3:Math.abs(gap-r)*2+moved*.38+i*2;
+    for(const b of barriers)if(dest.x+hw>b.left-6&&dest.x-hw<b.right+6&&dest.y+hh>b.top-6&&dest.y-hh<b.bottom+6)score+=4600;
+    if(score<low){best=dest;low=score}
+   }
   }
-  return top
+  return best
  }
  function glide(goal,kind){
   if(!goal||!ready())return;
-  if(mode==='trail'&&going&&kind==='trail'){target=goal;return}
-  freeze();target=goal;mode=kind;going=true;pet.classList.add('walk');
-  const start=performance.now(),from=centre(),dist=Math.hypot(goal.x-from.x,goal.y-from.y);
-  const time=kind==='flee'?limit(dist*.92,270,500):rand(1400,2450)+Math.min(560,dist*.6);
-  let prev=start,speed=0;
+  if(mode==='trail'&&going&&kind==='trail'&&pet.classList.contains('stride')&&!pet.classList.contains('stroll')){
+   if(distance(goal,target)>55)target=goal;return
+  }
+  const from=centre(),len=distance(goal,from),bolt=kind==='flee';
+  if(len<18)return;
+  stopWalk();mode=kind;target=goal;going=true;
+  const start=performance.now(),time=bolt?limit(385+len*.71,485,710):limit(1050+len*1.52,1310,2570);
+  let prev=start,pace=0,phase=0,vx=0,vy=0,face=goal.x<from.x;
+  pet.classList.toggle('facingLeft',face);pet.classList.add('walk','stride');
+  pet.classList.toggle('bolt',bolt);pet.style.setProperty('--lean',bolt?'7deg':'1deg');
+  steps(pet,0,0,1);
   function tick(t){
-   if(!ready()||!target||!last){freeze();return}
-   const c=centre(),dx=target.x-c.x,dy=target.y-c.y,d=Math.hypot(dx,dy),hw=pet.offsetWidth/2,hh=pet.offsetHeight/2;
-   const dt=limit(t-prev,1,42)/1000;prev=t;
+   if(!ready()||!target||!last){stop();return}
+   const c=centre(),dt=limit(t-prev,1,44)/1000;prev=t;
+   const hw=pet.offsetWidth*.5,hh=pet.offsetHeight*.5;
+   let nx,ny,end=false;
    if(kind==='trail'){
-    const md=Math.hypot(c.x-last.x,c.y-last.y);
-    if(md<=range()*.91||d<2||t-start>4800){freeze();return}
-    speed=Math.min(speed+dt*1880,Math.min(840,60+d*3.1));
-    const s=Math.min(d,speed*dt)/d;
-    position(c.x+dx*s-hw,c.y+dy*s-hh)
+    const dx=target.x-c.x,dy=target.y-c.y,d=Math.hypot(dx,dy),gap=distance(last,c);
+    if(d<3||gap<range()*.94||t-start>6200){stop();return}
+    const speed=Math.min(635,d*3.1+18,Math.max(0,(gap-range()*.94)*4.3));
+    const k=1-Math.exp(-dt*8.6);
+    vx+=(dx/d*speed-vx)*k;vy+=(dy/d*speed-vy)*k;
+    nx=c.x+vx*dt;ny=c.y+vy*dt;
+    if(Math.abs(vx)>100&&face!==(vx<0)){face=vx<0;pet.classList.toggle('facingLeft',face)}
+    end=gap<range()&&Math.hypot(vx,vy)<25
    }else{
-    const p=limit((t-start)/time,0,1);
-    const k=kind==='flee'?1-Math.pow(1-p,3):p*p*(3-2*p);
-    position(from.x+(target.x-from.x)*k-hw,from.y+(target.y-from.y)*k-hh-(kind==='flee'?18:5)*Math.sin(Math.PI*p));
-    if(p>=1){freeze();if(kind==='peek'&&++nearCount%2===1&&!pet.classList.contains('talk'))speak('Тс-с… Я только посмотреть.',2400);return}
+    const p=limit((t-start)/time,0,1),k=bolt?p*p*(3-2*p):.5-.5*Math.cos(p*Math.PI);
+    nx=from.x+(target.x-from.x)*k;ny=from.y+(target.y-from.y)*k-(bolt?16:4)*Math.sin(Math.PI*k);
+    end=p>=1
+   }
+   const delta=Math.hypot(nx-c.x,ny-c.y);
+   phase+=delta*2*Math.PI/Math.max(69,hw*(bolt?2.54:1.88));
+   pace+=.28*(Math.min(1,delta/dt/125)-pace);
+   steps(pet,phase,pace*(bolt?35:23),pace*(bolt?4.7:2.6));
+   position(nx-hw,ny-hh);
+   if(end){
+    stop();
+    if(bolt){
+     brake=t+110;samples=[];
+     if(flights.length>=3){flights=[];outTimer=setTimeout(()=>{if(ready()&&!going)runOff()},320)}
+    }else if(kind==='peek'&&++peeks%2===1&&!pet.classList.contains('talk'))speak('Я на секундочку. Что у тебя там?',2350);
+    return
    }
    walkId=requestAnimationFrame(tick)
   }
   walkId=requestAnimationFrame(tick)
  }
  function curious(){
-  if(quietHints||!last||!ready()||mode==='flee'&&going||pet.matches(':hover'))return;
-  const c=centre(),d=Math.hypot(last.x-c.x,last.y-c.y);
-  if(d<205||performance.now()<stayUntil)return;
-  glide(findSpot(last,c,rand(124,175),'peek'),'peek')
+  if(!last||!ready()||going||pet.matches(':hover,.humming')||performance.now()<brake)return;
+  const c=centre();
+  if(distance(c,last)>204)glide(destination(last,c,134+Math.random()*32,'peek'),'peek')
+ }
+ // Оцениваем траекторию до ближайшей к Клику точки. Рывок может пролететь его насквозь за один кадр.
+ function rush(m,c){
+  if(!last)return false;
+  const o=samples.find(p=>m.t-p.t<=99&&distance(p,m)>=32)||last;
+  const dx=m.x-o.x,dy=m.y-o.y,step=Math.hypot(dx,dy);
+  if(step<27)return false;
+  const a=c.x-o.x,b=c.y-o.y,d=Math.hypot(a,b);
+  if(d<61)return false;
+  const dot=(a*dx+b*dy)/step;
+  if(dot/d<.82)return false;
+  const closest=Math.hypot(a-dx/step*Math.min(step,dot),b-dy/step*Math.min(step,dot));
+  if(closest>238||closest>d-24)return false;
+  const span=m.t-o.t,advance=d-closest;
+  return (span>134&&advance>92&&step>108&&closest<154)||(advance/Math.max(18,span)>.79&&span<=134)
  }
  function track(e){
-  if(e.pointerType!=='mouse'||e.buttons||!permitted())return;
-  const t=performance.now(),m={x:e.clientX,y:e.clientY,t},before=last,c=centre(),d=Math.hypot(m.x-c.x,m.y-c.y);
-  if(before&&before.x===m.x&&before.y===m.y)return;
-  last=m;clearTimeout(nap);
+  if(e.pointerType!=='mouse'||e.buttons||!canMove())return;
+  const t=performance.now(),m={x:e.clientX,y:e.clientY,t},c=centre(),gap=distance(m,c);
+  if(last&&distance(last,m)<1.9)return;
   if(manual){
-   if(ignore||d<280||document.activeElement===pet)return;
+   if(ignore||gap<230||document.activeElement===pet)return;
    manual=false
   }
-  clearTimeout(waitId);
-  nap=setTimeout(curious,rand(2550,6250));
-  if(mode==='flee'&&going)return;if(pet.classList.contains('stroll'))freeze();
-  const gap=before?t-before.t:0,dx=before?m.x-before.x:0,dy=before?m.y-before.y:0;
-  const stride=Math.hypot(dx,dy),closing=before?Math.hypot(before.x-c.x,before.y-c.y)-d:0;
-  const approach=closing/Math.max(1,stride),speed=1000*closing/Math.max(10,gap);
-  if(before&&gap<145&&stride>=10&&approach>.77&&speed>860&&d<265&&d>24&&t>canFlee&&t>stayUntil){
-    let goal=findSpot(m,c,Math.min(530,Math.max(d+205,range())),'flee');
-    if(goal){
-     canFlee=t+3600;stayUntil=t+1100;around=null;
-     const quips=['Ага, сейчас! Лови меня плавно.','У меня вообще-то ноги есть!','За резкие движения беру двойной тариф.'];
-     speak(quips[escaped++%quips.length],2450);glide(goal,'flee');return
-    }
+  if(mode==='flee'&&pet.classList.contains('bolt')){last=m;return}
+  const dart=t>=brake&&rush(m,c);
+  last=m;samples=samples.filter(p=>t-p.t<108);samples.push(m);
+  clearTimeout(waitId);clearTimeout(nap);
+  nap=setTimeout(curious,2860+Math.random()*2060);
+  if(dart){
+   const goal=destination(m,c,limit(innerWidth*.212,235,335),'flee');
+   if(goal){
+    clearTimeout(outTimer);flights=flights.filter(v=>t-v<13000);flights.push(t);around=null;
+    speak(['Ой! Помедленнее, я подожду.','Ещё разок, и я на работу.','Всё! Догонялки закончились.'][Math.min(2,flights.length-1)],2050);
+    glide(goal,'flee');return
+   }
   }
-  if(mode==='peek'||d<230||d<=range()*.96||approach>.56&&speed<700){
-    if(going||mode)freeze();
-    return
-  }
-  if(t<stayUntil||d<range()*1.08||t<retarget)return;
-  retarget=t+75;
-  glide(findSpot(m,c,range(),'trail'),'trail')
+  if(t<brake||pet.matches('.stroll,.humming,.laugh,.crush'))return;
+  if(gap<range()*.97||mode==='peek'&&going){stop();return}
+  if(gap<range()*1.14||t<turnAt)return;
+  turnAt=t+136;glide(destination(m,c,range(),'trail'),'trail')
  }
  document.addEventListener('pointermove',track,{passive:true});
  document.addEventListener('pointerdown',clear,true);
  document.addEventListener('keydown',clear,true);
- document.documentElement.addEventListener('pointerleave',clear);
+ document.documentElement.addEventListener('pointerleave',()=>{if(!pet.classList.contains('bolt'))clear()});
  window.addEventListener('blur',clear);
  window.addEventListener('resize',clear);
  window.addEventListener('scroll',clear,{passive:true});
  document.addEventListener('visibilitychange',clear);
- reduce.addEventListener('change',clear);
+ reduce.addEventListener('change',clear)
 })();
 
 
@@ -734,7 +951,7 @@ function hush(){
 }
 function restFeet(){
  if(pet.classList.contains('stroll'))hush();
- pet.classList.remove('stroll','facingLeft','cue')
+ pet.classList.remove('stroll','facingLeft','cue','stride','bolt')
 }
 function song(){
  if(document.hidden)return;
@@ -783,22 +1000,22 @@ function chooseRail(){
  }
  return lines.sort((u,v)=>u.cost-v.cost)[0]
 }
-function planStroll(ms){
+function planStroll(ms){if(unavailable())return;
  clearTimeout(travelTimer);
  if(reduce.matches||rest||document.hidden||quietHints)return;
  travelTimer=setTimeout(()=>stroll(false),ms)
 }
-function stroll(explicit){
+function stroll(explicit){if(unavailable())return;
  if(grab||document.hidden||ask.open||box.open||!settled||pet.classList.contains('dizzy'))return;
- if(!explicit&&(rest||manual||reduce.matches||quietHints||document.activeElement?.matches('input,textarea,select,:focus-visible')||pet.matches(':hover')) )return;
+ if(!explicit&&(going||rest||manual||reduce.matches||quietHints||document.activeElement?.matches('input,textarea,select,:focus-visible')||pet.matches(':hover')) )return;
  stopWalk();
  const rail=chooseRail();
  if(!rail||reduce.matches||rest||!explicit&&rail.cost>Math.min(innerHeight*.58,505)){
    if(explicit)song();
-   if(!rail&&scrollY<100&&!explicit)walkFallback();
+   if(!rail&&scrollY<100&&!explicit)walkFallback();else if(!explicit)planStroll(24500);
    return
  }
- const sx=x,sy=y,start=performance.now(),jump=limit(Math.hypot(rail.start-sx,rail.y0-sy)*1.6,325,640);
+ const sx=x,sy=y,start=performance.now(),jump=limit(Math.hypot(rail.start-sx,rail.y0-sy)*1.85,390,1050);
  going=true;clearTimeout(talkTimer);pet.classList.remove('talk','peek');pet.classList.add('stroll');
  let started=false;
  function run(t){
@@ -808,8 +1025,9 @@ function stroll(explicit){
     const p=limit(elapsed/jump,0,1),k=p*p*(3-2*p);
     position(sx+(rail.start-sx)*k,sy+(rail.y0-sy)*k-26*Math.sin(Math.PI*p));
   }else{
-    if(!started){started=true;pet.classList.add('walk');pet.classList.toggle('facingLeft',rail.side===1);song()}
+    if(!started){started=true;pet.classList.add('walk');pet.style.setProperty('--lean','0deg');pet.classList.toggle('facingLeft',rail.side===1);song()}
     const f=limit((elapsed-jump)/2710,0,1);
+    const beat=f*Math.PI*12;steps(pet,beat,18,1.9);pet.classList.add('stride');
     position(rail.start+(rail.end-rail.start)*(f-Math.sin(f*Math.PI*2)*.067),rail.y0);
     if(f>=1){
       stopWalk();pet.classList.add('cue');setTimeout(()=>pet.classList.remove('cue'),1080);
@@ -903,7 +1121,7 @@ function diagnosis(){
  let verdict=c===0?'Цена целевой пока неизвестна. Сначала проверьте, все ли заявки попали в CRM и почему их отклонили.':c===b?'Каждая обошлась в '+money(a/b)+'. Теперь проверьте переход от заявки к оплате.': 'Обычная стоит '+money(a/b)+', целевая — '+money(a/c)+'. Я бы проверил причины отказа по остальным '+count(b-c)+' и сравнил их по источникам.';
  tell('calc',common+verdict,editedCalc?'Вернуться к расчёту':'Подставить свои цифры','#calc')
 }
-function think(q){
+function think(q){if(actRequest(q))return true;
  const s=q.toLowerCase().replace(/ё/g,'е').trim();
  awaitingDemo=false;
  if(/кто (у вас )?(тут )?(главн|решает|руководит)|самостоят|автоном|самодостат|хобби|нейро|ии-команд|ai company|команд.*агент|выручк|команда ии|нанима(ет|ют) антон/.test(s)){
@@ -932,6 +1150,189 @@ function think(q){
 promptLink.addEventListener('click',e=>{if(awaitingDemo){e.preventDefault();e.stopImmediatePropagation();diagnosis()}},true);
 for(const field of [budget,total,good])field.addEventListener('input',()=>{editedCalc=true});
 $('#reset').addEventListener('click',()=>{editedCalc=false;topic='';awaitingDemo=false});
+
+
+
+// Автономные жесты никогда не отправляют запросы и не нажимают кнопки страницы.
+const act=$('#act'),actor=$('#actor'),encore=$('#encore'),caption=$('#actText'),strike=$('.punch'),homeKey='am.klik.office.v1';
+let away=false,acting=false,film=0,freeTimer=0,freeIndex=0,freePause=0,resetSpeech=0,fromKey=false,blows=0,headerBefore=null;
+try{away=localStorage.getItem(homeKey)==='yes'}catch{}
+actor.append(pet.querySelector('.buddy').cloneNode(true));
+actor.querySelector('.pupils').style.transform='none';
+function unavailable(){return acting||away}
+function chatMobile(){
+ if(!ask.open||!mobile.matches)return;
+ if(!pet.classList.contains('chatHead')){
+   headerBefore={x,y,manual,scroll:scrollY};pet.classList.add('chatHead');pet.classList.remove('peek','scrolling')
+ }
+ const vv=window.visualViewport,vh=vv?.height||innerHeight,vtop=vv?.offsetTop||0;
+ const space=Math.max(130,vh-23);
+ ask.style.maxHeight=space+'px';
+ const yy=vtop+Math.max(8,vh-ask.offsetHeight-12),xx=(innerWidth-ask.offsetWidth)/2;
+ ask.style.left=xx+'px';ask.style.top=yy+'px';
+ const bar=$('.askbar').getBoundingClientRect();
+ pet.style.left=Math.round(bar.left-1)+'px';pet.style.top=Math.round(bar.top+(bar.height-pet.offsetHeight)/2)+'px';
+ pet.style.right=pet.style.bottom='auto';
+}
+function dropHeader(){
+ if(!pet.classList.contains('chatHead'))return;
+ pet.classList.remove('chatHead');
+ if(headerBefore&&headerBefore.manual&&manual&&Math.abs(headerBefore.scroll-scrollY)<64)position(headerBefore.x,headerBefore.y);
+ else if(!acting&&!away&&!grab)position(...anchor());
+ headerBefore=null
+}
+window.visualViewport?.addEventListener('scroll',()=>{if(ask.open&&mobile.matches)chatMobile()});
+ask.addEventListener('scroll',()=>{if(mobile.matches&&ask.open)chatMobile()},{passive:true});
+$('#chat input').addEventListener('focus',()=>{if(!mobile.matches)return;setTimeout(()=>{if(ask.open&&document.activeElement===$('#chat input')){chatMobile();const field=$('#chat').getBoundingClientRect(),r=ask.getBoundingClientRect();if(field.bottom>r.bottom-8||field.top<r.top+62)ask.scrollTop+=field.top-r.top-77}},310)});
+const poses=[
+ ['wow','Ого. Это вы так быстро читаете?',2350],
+ ['glum','У меня три угла. И ни одного выходного.',3050],
+ ['laugh','Ха! Поймал себя на мысли. За клик платить не буду.',2750],
+ ['nap','Я на минутку. Слежу за заявками изнутри век.',3000],
+ ['crush','Вот за что я люблю людей. Вы любопытные.',2750]
+];
+function breathe(ms=14500){
+ clearTimeout(freeTimer);
+ if(away||acting||rest||document.hidden||reduce.matches||quietHints)return;
+ freeTimer=setTimeout(()=>{
+   if(unavailable()||rest||reduce.matches||document.hidden||quietHints)return;
+   if(going||!settled||manual||ask.open||box.open||grab||pet.matches(':hover,:focus-visible,.dizzy,.talk,.humming')||document.activeElement?.matches('input,textarea,select')||performance.now()<freePause){breathe(6100);return}
+   const [face,line,dur]=poses[freeIndex++%poses.length];
+   mood(face,dur);freePause=performance.now()+dur+600;
+   if((!mobile.matches||scrollY<180)&&freeIndex%2===0)speak(line,dur+500);
+   breathe(16200+Math.random()*10600)
+ },ms)
+}
+function keepClear(){
+ if(!away)return;
+ encore.classList.remove('inWay');
+ let a=encore.getBoundingClientRect();
+ for(const node of all('main a,main button,main input,summary,footer a,footer button')){
+  let b=node.getBoundingClientRect();
+  if(b.width&&a.right>b.left&&a.left<b.right&&a.bottom>b.top-4&&a.top<b.bottom+4){encore.classList.add('inWay');break}
+ }
+}
+function clockOut(){
+ cancelAnimationFrame(film);clearTimeout(freeTimer);clearTimeout(travelTimer);clearTimeout(idleTimer);clearTimeout(waitId);clearTimeout(talkTimer);clearTimeout(moodTimer);
+ stopWalk();hush();acting=false;away=true;manual=false;rest=false;clearTimeout(resetSpeech);
+ act.hidden=true;pet.hidden=true;pet.classList.remove('busy','talk','chatHead','glum','wow','nap','laugh','snark','dizzy','crush','land','drag','peek','mini','cue','stride','outbound','blinkRun');
+ pet.setAttribute('aria-expanded','false');encore.hidden=false;
+ try{localStorage.setItem(homeKey,'yes')}catch{}
+ keepClear();if(fromKey)encore.focus({preventScroll:true})
+}
+function thump(n){
+ if(!played||muted||document.hidden)return;
+ try{
+  const c=audioCtx;if(!c||c.state!=='running')return;
+  const start=c.currentTime;
+  for(let i=0;i<2;i++){
+   const v=c.createOscillator(),g=c.createGain(),t=start+i*.012;
+   v.type=i?'triangle':'sine';v.frequency.setValueAtTime((i?670:215)+n*11,t);
+   v.frequency.exponentialRampToValueAtTime(i?290:78,t+.08);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(i?.022:.085,t+.005);
+   g.gain.exponentialRampToValueAtTime(.0001,t+(i?.067:.167));v.connect(g).connect(c.destination);v.start(t);v.stop(t+.18)
+  }
+ }catch{}
+}
+const outWords='Ушёл на работу. Нужен буду — позовёшь!';
+function runOff(keyboard=false){
+ if(unavailable()||box.open||grab)return;
+ const startRect=pet.getBoundingClientRect();
+ fromKey=keyboard;acting=true;act.dataset.width=innerWidth;
+ if(ask.open)ask.close();
+ stopWalk();hush();clearTimeout(idleTimer);clearTimeout(travelTimer);clearTimeout(freeTimer);clearTimeout(moodTimer);
+ pet.classList.add('busy');pet.blur();encore.hidden=true;
+ const W=innerWidth,H=innerHeight,baseW=limit(W*.165,93,135),baseH=baseW*120/124;
+ const small=reduce.matches;
+ const cx=W*.5,cy=H*.49,big=small?1:Math.min(W*.78,H*.57,570)/baseW;
+ const ground=Math.max(baseH*.6+20,H-baseH*.5-Math.min(75,H*.095));
+ actor.style.width=baseW+'px';actor.style.height=baseH+'px';
+ const ox=startRect.left+startRect.width/2,oy=startRect.top+startRect.height/2;
+ actor.className='furious';actor.style.opacity='1';strike.classList.remove('bang');
+ const start=performance.now(),punches=[1120,1640,2180];let beat=-1,lastPart='';
+ const ease=v=>v<.5?4*v*v*v:1-(-2*v+2)**3/2;
+ const mix=(a,b,f)=>a+(b-a)*f;
+ function title(part,line,top){
+   if(part===lastPart)return;
+   lastPart=part;caption.textContent=line;
+   caption.style.setProperty('--bubbleTop',Math.round(limit(top,10,H-76))+'px')
+ }
+ function place(px,py,k,r){
+   actor.style.transform='translate3d('+(px-baseW/2).toFixed(2)+'px,'+(py-baseH/2).toFixed(2)+'px,0) scale('+k.toFixed(4)+') rotate('+r.toFixed(2)+'deg)'
+ }
+ function movie(t){
+   if(!acting)return;
+   const dt=t-start;
+   act.style.setProperty('--fog',String(Math.min(.86,Math.max(0,dt/690),Math.max(0,(3550-dt)/675))));
+   if(small){
+    actor.className='onDuty';place(cx,cy,1,0);title('gone',outWords,cy+baseH*.68);
+    if(dt>=2450){clockOut();return}
+   }else if(dt<2550){
+    const f=ease(limit(dt/850,0,1));
+    let px=mix(ox,cx-.048*baseW*big,f),py=mix(oy,cy,f),s=mix(startRect.width/baseW,big,f);
+    title('mad','Эй! У меня тут вообще-то работа!',cy-big*baseH*.52-73);
+    let knock=0;
+    for(let i=0;i<punches.length;i++){
+     let delta=dt-punches[i];
+     if(delta>=-172&&delta<255){
+      knock=delta<0?ease((delta+172)/172):1-ease(delta/255);
+      if(delta>=0&&beat<i){
+       beat=i;blows++;thump(i);
+       strike.classList.remove('bang');
+       const w=strike.offsetWidth;
+       strike.style.left=(px+baseW*s*.29-w/2)+'px';strike.style.top=(py-baseH*s*.159-w/2)+'px';
+       void strike.offsetWidth;strike.classList.add('bang')
+      }
+      break
+     }
+    }
+    actor.style.setProperty('--jabX',(-2*knock)+'px');
+    actor.style.setProperty('--jabY',(-3*knock)+'px');
+    actor.style.setProperty('--jab',String(1+knock*.61));
+    actor.style.setProperty('--press',(-3*knock)+'px');actor.style.setProperty('--twist',(-5*knock)+'deg');
+    place(px,py,s*(1+knock*.044),Math.sin(Math.PI*f)*-8+knock*2.7)
+   }else if(dt<3270){
+    let f=ease((dt-2550)/720);
+    if(lastPart!=='pack'){actor.className='glum';title('pack','Ладно. Погорячился.',cy-big*baseH*.52-73)}
+    place(mix(cx-.048*baseW*big,cx,f),mix(cy,ground,f)-Math.sin(f*Math.PI)*21,mix(big,1,f),-5*Math.sin(f*Math.PI))
+   }else if(dt<6610){
+    const run=limit((dt-5520)/1090,0,1);
+    if(lastPart!=='bye'){actor.className='onDuty';title('bye',outWords,ground-baseH*.5-87)}
+    if(run>0)actor.classList.add('walk');
+    const x0=cx+(W*.5+baseW)*run*run*(1.9-.9*run);
+    const phase=(x0-cx)/baseW*2*Math.PI;steps(actor,phase,34,0);
+    place(x0,ground-7*Math.abs(Math.sin(phase)),1,run*7);
+    if(dt>6180)caption.style.opacity=String(1-limit((dt-6180)/410,0,1))
+   }else{clockOut();return}
+   film=requestAnimationFrame(movie)
+ }
+ act.hidden=false;caption.style.opacity='1';movie(start)
+}
+$('#rage').onclick=e=>{played=true;runOff(e.detail===0)};
+encore.onclick=e=>{
+ away=false;acting=false;rest=false;manual=false;quietHints=false;freePause=performance.now()+3750;
+ try{localStorage.removeItem(homeKey)}catch{}
+ encore.hidden=true;pet.hidden=false;pet.classList.toggle('mini',scrollY>250);
+ dock();speak('Звали? Я уже здесь!',2700);mood('crush',2100);
+ if(!reduce.matches)pet.animate([{transform:'translateX(42px) translateY(12px) rotate(10deg)',opacity:0},{transform:'translateX(-4px) translateY(-5px) rotate(-4deg)',opacity:1,offset:.71},{transform:'none',opacity:1}],{duration:570,easing:'ease-out'});
+ if(e.detail===0)pet.focus({preventScroll:true});
+ breathe(13500);planStroll(7400)
+};
+function actRequest(q){
+ const s=q.toLowerCase().replace(/ё/g,'е').trim();
+ if(/^(разозлись|разозлить|постучи|стучи|иди на работу|уходи|пора на работу|ты злой|злись|в ярость)/.test(s)){runOff();return true}
+ const list=[[/поплачь|заплачь|погрусти|грустно|плачь|слезы/,'glum','А вдруг мой клик последний?'],[/улыбнись|рассме|смейся|посмейся/,'laugh','Ха-ха-ха! Прямо в пиксель!'],[/удивись|удивлен/,'wow','Ничего себе! Кто это тут?'],[/спать|усни|вздремни/,'nap','Мне пять минут. Или шесть.'],[/обними|люблю|нравишься/,'crush','Мне тоже приятно!']];
+ const a=list.find(v=>v[0].test(s));
+ if(!a)return false;
+ clearTimeout(idleTimer);quietHints=false;freePause=performance.now()+4500;
+ ask.addEventListener('close',()=>{mood(a[1],3470);speak(a[2],3400);if(a[1]==='laugh')chuckle();breathe()},{once:true});ask.close();return true
+}
+window.addEventListener('scroll',()=>{if(away)requestAnimationFrame(keepClear)},{passive:true});
+window.addEventListener('resize',()=>{if(away)keepClear();if(acting&&Math.abs(innerWidth-act.dataset.width)>160)clockOut()});
+document.addEventListener('keydown',e=>{if(acting&&e.key==='Escape')clockOut()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&acting)clockOut();if(!document.hidden&&!unavailable())breathe()});
+ask.addEventListener('close',()=>{dropHeader();if(!unavailable()&&!rest){breathe();planStroll(12500)}});
+if(away)clockOut();else breathe(13600);
 
 
 </script></body></html>
