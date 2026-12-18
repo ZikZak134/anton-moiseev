@@ -342,7 +342,7 @@ header{height:79px}.word svg{width:60px}.pdf{margin-left:auto;margin-right:18px}
 #encore svg{width:30px;height:30px;flex-shrink:0}
 #encore:hover{transform:translateY(-3px)}
 #encore:focus-visible,#ask button:focus-visible{outline:3px solid #0782bd;outline-offset:3px}
-#encore.inWay{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
+#encore.west{right:auto;left:max(12px,env(safe-area-inset-left))}
 #ask .playbar{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px;align-items:stretch;border-top:1px solid #18191525;margin-top:12px;padding-top:12px}
 #ask .playbar button{display:inline-flex;justify-content:center;align-items:center;gap:5px;font:620 13px/1.08 Onest,sans-serif;padding:6px;border-radius:50px;min-height:41px;text-decoration:none}
 #ask #rage{background:#ffcfb9;color:#66220d}
@@ -1205,12 +1205,34 @@ function breathe(ms=14500){
 }
 function keepClear(){
  if(!away)return;
- encore.classList.remove('inWay');
- let a=encore.getBoundingClientRect();
- for(const node of all('main a,main button,main input,summary,footer a,footer button')){
-  let b=node.getBoundingClientRect();
-  if(b.width&&a.right>b.left&&a.left<b.right&&a.bottom>b.top-4&&a.top<b.bottom+4){encore.classList.add('inWay');break}
+ // Ищем ближайший свободный промежуток, включая шапку, меню и ссылки на кейсы.
+ const bounds=encore.getBoundingClientRect(),width=bounds.width,height=bounds.height;
+ const nodes=all('header,header a,header button,#menu.open,main a,main button,main input,summary,footer a,footer button');
+ const boxes=nodes.map(n=>n.getBoundingClientRect()).filter(b=>b.height&&b.width&&b.bottom>0&&b.top<innerHeight);
+ const textRows=[],range=document.createRange();
+ for(const el of all('main p,main h1,main h2,main h3,footer h2')){
+  const rect=el.getBoundingClientRect();
+  if(rect.bottom<0||rect.top>innerHeight)continue;
+  range.selectNodeContents(el);for(const row of range.getClientRects())if(row.width)textRows.push(row)
  }
+ const y0=innerHeight-parseFloat(getComputedStyle(encore).bottom)-height;
+ let best={score:Infinity,lift:0,left:false};
+ const gutter=mobile.matches?12:15;
+ for(const left of [false,true]){
+  const lo=left?gutter:innerWidth-width-gutter,hi=lo+width;
+  const rows=boxes.filter(b=>hi>b.left-6&&lo<b.right+6);
+  const words=textRows.filter(b=>hi>b.left-6&&lo<b.right+6),allRows=rows.concat(words);
+  const candidates=[y0,...allRows.map(b=>b.top-height-10),...allRows.map(b=>b.bottom+10)];
+  for(const yy of candidates){
+   if(yy<12||yy>y0)continue;
+   const overlap=rows.filter(b=>yy+height>b.top-7&&yy<b.bottom+7).length;
+   const overText=words.some(b=>yy+height>b.top-4&&yy<b.bottom+4);
+   const score=overlap*5000+y0-yy+(left?innerHeight*.38:0)+(overText?168:0);
+   if(score<best.score)best={score,lift:Math.ceil(y0-yy),left}
+  }
+ }
+ encore.style.marginBottom=best.lift+'px';
+ encore.classList.toggle('west',best.left)
 }
 function clockOut(){
  cancelAnimationFrame(film);clearTimeout(freeTimer);clearTimeout(travelTimer);clearTimeout(idleTimer);clearTimeout(waitId);clearTimeout(talkTimer);clearTimeout(moodTimer);
@@ -1312,7 +1334,7 @@ $('#rage').onclick=e=>{played=true;runOff(e.detail===0)};
 encore.onclick=e=>{
  away=false;acting=false;rest=false;manual=false;quietHints=false;freePause=performance.now()+3750;
  try{localStorage.removeItem(homeKey)}catch{}
- encore.hidden=true;pet.hidden=false;pet.classList.toggle('mini',scrollY>250);
+ encore.hidden=true;encore.style.marginBottom='';encore.classList.remove('west');pet.hidden=false;pet.classList.toggle('mini',scrollY>250);
  dock();speak('Звали? Я уже здесь!',2700);mood('crush',2100);
  if(!reduce.matches)pet.animate([{transform:'translateX(42px) translateY(12px) rotate(10deg)',opacity:0},{transform:'translateX(-4px) translateY(-5px) rotate(-4deg)',opacity:1,offset:.71},{transform:'none',opacity:1}],{duration:570,easing:'ease-out'});
  if(e.detail===0)pet.focus({preventScroll:true});
@@ -1327,7 +1349,11 @@ function actRequest(q){
  clearTimeout(idleTimer);quietHints=false;freePause=performance.now()+4500;
  ask.addEventListener('close',()=>{mood(a[1],3470);speak(a[2],3400);if(a[1]==='laugh')chuckle();breathe()},{once:true});ask.close();return true
 }
-window.addEventListener('scroll',()=>{if(away)requestAnimationFrame(keepClear)},{passive:true});
+let recallFrame=0;
+function fitRecall(){if(away&&!recallFrame)recallFrame=requestAnimationFrame(()=>{recallFrame=0;keepClear()})}
+window.addEventListener('scroll',fitRecall,{passive:true});
+document.addEventListener('click',fitRecall);
+document.fonts.ready.then(fitRecall);
 window.addEventListener('resize',()=>{if(away)keepClear();if(acting&&Math.abs(innerWidth-act.dataset.width)>160)clockOut()});
 document.addEventListener('keydown',e=>{if(acting&&e.key==='Escape')clockOut()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&acting)clockOut();if(!document.hidden&&!unavailable())breathe()});
